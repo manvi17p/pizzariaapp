@@ -1,0 +1,92 @@
+<!-- ingredients.component.html -->
+
+<div class="container mt-5">
+
+  <!-- ❌ ALERT -->
+  <div *ngIf="showAlert" class="alert alert-danger text-center fw-semibold">
+    ⚠️ Please select a base pizza first!
+  </div>
+
+  <p class="text-center text-muted mb-4">
+    Pizzeria now gives you options to build your own pizza. Customize your pizza by choosing ingredients.
+  </p>
+
+  <!-- 🍕 INGREDIENTS TABLE WRAPPER -->
+  <div [class.disabled-overlay]="isDisabled" class="d-flex justify-content-center">
+
+    <table class="table table-hover text-center shadow w-50 align-middle">
+
+      <tbody>
+
+        <tr *ngFor="let item of ingredientsData">
+
+          <!-- IMAGE -->
+          <td>
+            <img
+              [src]="item.image"
+              width="55"
+              height="55"
+              class="rounded"
+            >
+          </td>
+
+          <!-- NAME -->
+          <td class="fw-semibold">
+            {{ item.tname }}
+          </td>
+
+          <!-- PRICE -->
+          <td class="fw-semibold text-success">
+            ₹{{ item.price }}
+          </td>
+
+          <!-- TOGGLE BUTTON -->
+          <td>
+
+            <input
+              type="checkbox"
+              class="btn-check"
+              [id]="'ing-' + item.tname"
+              (change)="toggleIngredient(item)"
+              [disabled]="isDisabled"
+            >
+
+            <label
+              class="btn btn-outline-primary btn-sm"
+              [for]="'ing-' + item.tname"
+            >
+              {{ isSelected(item) ? 'Added ✔' : 'Add +' }}
+            </label>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <br>
+
+  <!-- 🎯 ACTION BUTTONS -->
+  <div class="text-center mt-3">
+
+    <button
+      class="btn btn-warning me-2"
+      (click)="skipToppings()"
+    >
+      Skip Toppings
+    </button>
+
+    <button
+      class="btn btn-success"
+      (click)="goToCart()"
+    >
+      Go To Cart
+    </button>
+
+  </div>
+
+</div>

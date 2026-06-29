@@ -1,0 +1,26 @@
+.navbar {
+  row-gap: 0.75rem;
+}
+
+.nav-options {
+  flex: 1 1 26rem;
+}
+
+.nav-link {
+  color: #d6d6d6;
+  white-space: nowrap;
+}
+
+.nav-link:is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+.user-greeting {
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .nav-options {
+    flex-basis: 100%;
+  }
+}

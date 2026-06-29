@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6 mb-4" *ngFor="let pizza of pizzaData">
+      <div class="card shadow w-100 h-100">
+        <div class="row g-0 align-items-start">
+          <div class="col-md-8 p-3 text-left">
+            <div class="d-flex align-items-center">
+              <h3 class="fw-bold p-2">{{ pizza.name }}</h3>
+              <span class="badge px-2 py-1" [ngClass]="pizza.type === 'veg' ? 'bg-success' : 'bg-danger'">
+                {{ pizza.type }}
+              </span>
+            </div>
+
+            <h5 class="fw-bold p-2">&#8377;{{ pizza.price }}</h5>
+            <p>{{ pizza.description }}</p>
+
+            <p class="fw-medium m-0">Ingredients:</p>
+            <p>{{ pizza.ingredients }}</p>
+
+            <p class="fw-medium m-0">Toppings:</p>
+            <p>{{ pizza.topping }}</p>
+          </div>
+
+          <div class="col-md-4 text-center p-3 d-flex flex-column align-items-center">
+            <img
+              [src]="pizza.image"
+              alt="Pizza"
+              class="img-fluid rounded mb-3"
+            >
+
+            <button class="btn btn-warning" (click)="addToCart(pizza)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

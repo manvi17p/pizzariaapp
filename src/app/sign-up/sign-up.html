@@ -1,0 +1,106 @@
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
+
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="width:100%; max-width:420px;">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+
+      <img
+        src="https://i.ibb.co/jkvYcWyt/Whats-App-Image-2026-05-11-at-10-15-37-AM.jpg"
+        width="70"
+        class="rounded-circle mb-2"
+      >
+
+      <h3 class="fw-bold">Create Account 🍕</h3>
+      <p class="text-muted small">
+        Join Pizzeria and build your perfect pizza
+      </p>
+
+    </div>
+
+    <!-- Form -->
+    <form>
+
+      <!-- Username -->
+      <div class="mb-3">
+
+        <label class="form-label fw-semibold">
+          Username
+        </label>
+
+        <input
+          type="text"
+          class="form-control rounded-3"
+          placeholder="Enter your username"
+          name="username"
+          [(ngModel)]="username"
+        >
+
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+
+        <label class="form-label fw-semibold">
+          Email
+        </label>
+
+        <input
+          type="email"
+          class="form-control rounded-3"
+          placeholder="Enter your email"
+          name="email"
+          [(ngModel)]="email"
+        >
+
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+
+        <label class="form-label fw-semibold">
+          Password
+        </label>
+
+        <input
+          type="password"
+          class="form-control rounded-3"
+          placeholder="Create password"
+          name="password"
+          [(ngModel)]="password"
+        >
+
+      </div>
+
+      <!-- Confirm Hint -->
+      <div class="form-text mb-3">
+        Password should be strong 🔒
+      </div>
+
+      <!-- Signup Button -->
+      <button
+        type="button"
+        class="btn btn-warning w-100 fw-bold rounded-3 text-white"
+        (click)="signup()"
+      >
+        Create Account
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <div class="text-center mt-4">
+
+      <small class="text-muted">
+        Already have an account?
+      </small>
+
+      <a routerLink="/login" class="fw-semibold text-decoration-none ms-1">
+        Login
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,49 @@
+<header>
+  <nav class="navbar navbar-dark bg-dark px-4 flex-wrap gap-2" style="background-color:#000000!important;">
+    <a class="navbar-brand d-flex align-items-center" routerLink="/home">
+      <span class="fs-4 me-2 text-secondary">Pizzeria</span>
+      <img
+        src="https://i.ibb.co/jkvYcWyt/Whats-App-Image-2026-05-11-at-10-15-37-AM.jpg"
+        alt="Pizza Logo"
+        style="height:50px;"
+      >
+    </a>
+
+    <div class="nav-options d-flex align-items-center flex-wrap gap-2 ms-lg-3">
+      <ul class="navbar-nav flex-row flex-wrap gap-2 me-auto">
+        <li class="nav-item me-2 text-secondary">
+          <a class="nav-link" routerLink="/pizza">Order Pizza</a>
+        </li>
+
+        <li class="nav-item me-2 text-secondary">
+          <a class="nav-link" routerLink="/ingredients">Build Ur Pizza</a>
+        </li>
+      </ul>
+
+      <a class="btn btn-warning text-white d-flex align-items-center gap-2 ms-lg-auto" routerLink="/shoppingcart">
+        <svg xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-cart4"
+          viewBox="0 0 16 16">
+          <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5"/>
+        </svg>
+        <span>Shopping Cart</span>
+      </a>
+
+      <span *ngIf="userName" class="user-greeting text-white fw-semibold">
+        Hi {{ userName }}!
+      </span>
+
+      <button
+        *ngIf="userName"
+        type="button"
+        class="btn btn-outline-light btn-sm"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+    </div>
+  </nav>
+</header>
